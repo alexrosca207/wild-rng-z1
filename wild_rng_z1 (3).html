@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081426">
+<title>WILD RNG Z1</title>
+<style>
+:root{--ink:#f4f8ff;--muted:#a9bad3;--glass:rgba(10,24,44,.82);--line:rgba(173,211,255,.22);--mint:#83f5cf}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(150deg,#071426,#102c3c 48%,#071426);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(circle at 12% 18%,#8bf5d4 0 2px,transparent 3px),radial-gradient(circle at 82% 32%,#8bd5ff 0 2px,transparent 3px),radial-gradient(circle at 48% 78%,#fff 0 1px,transparent 2px);background-size:190px 170px,230px 210px,150px 140px;z-index:-1}
+header{text-align:center;padding:22px 14px 12px}.logo{font-size:clamp(2.2rem,8vw,4rem);font-weight:1000;letter-spacing:3px;text-shadow:0 0 25px #54d9c0}.logo span{color:var(--mint)}.tag{color:var(--muted);margin:2px 0 10px}
+.release{display:inline-block;border:1px solid #6be5c2;border-radius:99px;padding:6px 13px;color:#a8ffe5;background:#0a302c;font-size:.85rem;font-weight:800}
+.wrap{width:min(1100px,94%);margin:12px auto 45px}.hero{position:relative;overflow:hidden;text-align:center;padding:22px 15px 20px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,rgba(13,44,61,.9),rgba(22,35,65,.88));box-shadow:0 18px 50px #0005}
+.hero h1{margin:0;font-size:clamp(1.35rem,5vw,2rem)}.hero p{color:var(--muted);margin:7px 0 0}.floaties{font-size:2rem;display:flex;justify-content:space-around;max-width:560px;margin:12px auto 0;animation:drift 4s ease-in-out infinite alternate}@keyframes drift{to{transform:translateY(-8px) rotate(2deg)}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.pool{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:16px;text-align:center;backdrop-filter:blur(8px)}.pool h2{margin:0;font-size:1.15rem}.pool .symbol{font-size:2.6rem;margin:8px}.pool p{color:var(--muted);font-size:.85rem;min-height:38px;margin:5px 0 13px}
+button{border:0;border-radius:13px;padding:12px 15px;font-weight:900;font-size:.96rem;cursor:pointer;background:linear-gradient(120deg,#9affd9,#51c9e8);color:#082033;box-shadow:0 5px 0 #258d91;width:100%}button:active{transform:translateY(3px);box-shadow:0 2px 0 #258d91}button:disabled{opacity:.5;cursor:wait}
+.result{margin-top:16px;min-height:220px;background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:17px;text-align:center}.result h2{margin:0 0 7px}.animal-big{font-size:5rem;line-height:1.2;filter:drop-shadow(0 0 15px #8cf7df)}.name{font-size:1.55rem;font-weight:950}.rarity{font-weight:900;letter-spacing:1.5px}.detail{color:var(--muted);font-size:.9rem}.rolling{animation:roll .22s infinite alternate}@keyframes roll{to{transform:scale(1.14) rotate(9deg);filter:brightness(1.5)}}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.tools button{width:auto;flex:1;min-width:130px;background:#203956;color:#e9f5ff;box-shadow:none;border:1px solid var(--line)}
+.panel{margin-top:14px;padding:17px;background:var(--glass);border:1px solid var(--line);border-radius:20px}.panel h2{margin:0 0 12px}.index-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.index-head small{color:var(--muted)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.tabs button{width:auto;box-shadow:none;background:#203956;color:#d9e8fa;padding:9px 12px}.tabs button.active{background:var(--mint);color:#09241e}
+.index{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.entry{display:flex;align-items:center;gap:8px;padding:9px;background:#0b1a2e;border:1px solid #29415e;border-radius:13px;min-width:0}.entry .em{font-size:1.7rem}.entry b{display:block;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.entry small{color:var(--muted);font-size:.72rem}.unknown{filter:grayscale(1);opacity:.5}
+.common{color:#c4d1e2}.uncommon{color:#80e6a8}.rare{color:#79caff}.epic{color:#d39aff}.legendary{color:#ffd27c}.mythic{color:#ff88c8}.divine{color:#8df9f3;text-shadow:0 0 12px #61e9e9}.secret{color:#ff9b70;text-shadow:0 0 12px #ff784d}
+footer{text-align:center;color:#8da2bf;font-size:.8rem;padding:20px}
+#loading{position:fixed;inset:0;background:radial-gradient(circle at center,#164d59,#071426 70%);z-index:10;display:flex;align-items:center;justify-content:center;text-align:center;transition:opacity .6s}.loadbox{padding:25px}.loadtitle{font-size:2.2rem;font-weight:1000;letter-spacing:3px}.loadtitle span{color:var(--mint)}.loadanimals{font-size:3.1rem;letter-spacing:7px;animation:bounce 1.1s infinite alternate}.loader{height:8px;width:min(260px,70vw);background:#253d59;border-radius:99px;margin:18px auto;overflow:hidden}.loader i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7cf5c9,#78dfff);border-radius:99px;animation:load 1.8s ease forwards}@keyframes load{to{width:100%}}@keyframes bounce{to{transform:translateY(-13px) scale(1.04)}}.hide{opacity:0;pointer-events:none}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.pool{display:grid;grid-template-columns:65px 1fr;align-items:center;text-align:left;gap:0 10px}.pool .symbol{grid-row:1/4;margin:0}.pool p{min-height:0;margin:3px 0 8px}.pool button{grid-column:2}.index{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div id="loading"><div class="loadbox"><div class="loadtitle">WILD <span>RNG</span> Z1</div><div class="loadanimals">🦁 🐮 🐬 🦊</div><p>Se pregătește lumea animalelor…</p><div class="loader"><i></i></div><small>ANIMAL DISCOVERY SYSTEM</small></div></div>
+<header><div class="logo">WILD <span>RNG</span> Z1</div><p class="tag">Three worlds. Three rolls. One wild collection.</p><div class="release">OFFICIAL LAUNCH · 17.01.2027</div></header>
+<main class="wrap">
+<section class="hero"><h1>🌍 Alege-ți lumea și începe vânătoarea de animale!</h1><p>Fiecare lume are propriile animale, rarități și surprize.</p><div class="floaties"><span>🦊</span><span>🐮</span><span>🐬</span><span>🦋</span><span>🐯</span></div></section>
+<section class="grid">
+ <article class="pool"><div class="symbol">🌲</div><div><h2>WILD ANIMALS</h2><p>Animale sălbatice din păduri, jungle și munți.</p><button onclick="roll('wild')">🎲 WILD SPIN</button></div></article>
+ <article class="pool"><div class="symbol">🏡</div><div><h2>FARM ANIMALS</h2><p>Animale domestice și prieteni de la gospodărie.</p><button onclick="roll('farm')">🎲 FARM SPIN</button></div></article>
+ <article class="pool"><div class="symbol">🌊</div><div><h2>MARINE ANIMALS</h2><p>Creaturi uimitoare din oceane și mări.</p><button onclick="roll('marine')">🎲 MARINE SPIN</button></div></article>
+</section>
+<section class="result"><h2 id="resultTitle">✨ Primul tău animal te așteaptă!</h2><div class="animal-big" id="animalEmoji">❔</div><div class="name" id="animalName">Niciun animal încă</div><div class="rarity common" id="animalRarity">ALEGE UN SPIN</div><div class="detail" id="animalDetail">Rezultatul va apărea aici.</div></section>
+<div class="tools"><button onclick="showIndex('all')">📖 DESCHIDE INDEXUL</button><button onclick="resetCollection()">↻ RESET COLECȚIE</button></div>
+<section class="panel">
+ <div class="index-head"><h2>📚 ANIMAL INDEX</h2><small id="progress">0 / 48 descoperite</small></div>
+ <div class="tabs"><button class="active" id="tab-all" onclick="showIndex('all')">Toate</button><button id="tab-wild" onclick="showIndex('wild')">🌲 Wild</button><button id="tab-farm" onclick="showIndex('farm')">🏡 Farm</button><button id="tab-marine" onclick="showIndex('marine')">🌊 Marine</button></div>
+ <div class="index" id="index"></div>
+</section>
+<footer>WILD RNG Z1 · Animal collection game · Launch date: 17 January 2027</footer>
+</main>
+<script>
+const pools={
+wild:[
+["Vulpe","🦊","COMMON",35,"common"],["Iepure","🐰","COMMON",25,"common"],["Cerb","🦌","UNCOMMON",15,"uncommon"],["Urs brun","🐻","RARE",9,"rare"],["Lup","🐺","RARE",7,"rare"],["Tigru","🐯","EPIC",4,"epic"],["Leu","🦁","LEGENDARY",2.5,"legendary"],["Panteră neagră","🐈‍⬛","MYTHIC",1.5,"mythic"],["Dragon","🐉","MYTHIC",.8,"mythic"],["Phoenix","🦅","DIVINE",.2,"divine"],
+["Panda roșu","🦝","UNCOMMON",0,"uncommon"],["Rinocer","🦏","RARE",0,"rare"],["Gorilă","🦍","EPIC",0,"epic"],["Elefant","🐘","LEGENDARY",0,"legendary"],["Unicorn","🦄","DIVINE",0,"divine"],["Yeti","🥶","SECRET",0,"secret"]
+],
+farm:[
+["Pisică","🐱","COMMON",32,"common"],["Câine","🐶","COMMON",27,"common"],["Găină","🐔","COMMON",18,"common"],["Rață","🦆","UNCOMMON",10,"uncommon"],["Capră","🐐","UNCOMMON",6,"uncommon"],["Porc","🐷","RARE",3.5,"rare"],["Cal","🐴","EPIC",2,"epic"],["Vacă","🐮","LEGENDARY",1,"legendary"],["Păun","🦚","MYTHIC",.4,"mythic"],["Golden Ram","🐏","DIVINE",.1,"divine"],
+["Oaie","🐑","COMMON",0,"common"],["Măgar","🫏","UNCOMMON",0,"uncommon"],["Iepuraș","🐇","RARE",0,"rare"],["Curcan","🦃","RARE",0,"rare"],["Alpaca","🦙","EPIC",0,"epic"],["Grifon de fermă","🪽","SECRET",0,"secret"]
+],
+marine:[
+["Pește","🐟","COMMON",34,"common"],["Crab","🦀","COMMON",25,"common"],["Caracatiță","🐙","UNCOMMON",16,"uncommon"],["Țestoasă marină","🐢","RARE",9,"rare"],["Rechin","🦈","RARE",7,"rare"],["Delfin","🐬","EPIC",4,"epic"],["Balena","🐳","LEGENDARY",2.5,"legendary"],["Orcă","🐋","MYTHIC",1.5,"mythic"],["Rechin cosmic","🦈","MYTHIC",.8,"mythic"],["Leviathan","🐲","DIVINE",.2,"divine"],
+["Meduză","🪼","COMMON",0,"common"],["Calmar","🦑","UNCOMMON",0,"uncommon"],["Focă","🦭","RARE",0,"rare"],["Căluț de mare","🐠","EPIC",0,"epic"],["Pește-lună","🌝","LEGENDARY",0,"legendary"],["Kraken","🐙","SECRET",0,"secret"]
+]};
+const all=Object.entries(pools).flatMap(([cat,arr])=>arr.map((a,i)=>({id:cat+"-"+i,cat,name:a[0],emoji:a[1],rarity:a[2],chance:a[3],cls:a[4]})));
+let counts={};let busy=false;let current="all";
+function weightedPick(list){let available=list.filter(a=>a.chance>0);let total=available.reduce((s,a)=>s+a.chance,0);let r=Math.random()*total;for(const a of available){r-=a.chance;if(r<=0)return a}return available[0]}
+function roll(cat){if(busy)return;busy=true;document.querySelectorAll(".pool button").forEach(b=>b.disabled=true);let list=all.filter(a=>a.cat===cat),emoji=document.getElementById("animalEmoji"),n=0;emoji.classList.add("rolling");document.getElementById("resultTitle").textContent="🎲 "+cat.toUpperCase()+" SPIN";document.getElementById("animalDetail").textContent="Se rostogolește…";let timer=setInterval(()=>{emoji.textContent=list[Math.floor(Math.random()*list.length)].emoji;if(++n>=14){clearInterval(timer);let a=weightedPick(list);counts[a.id]=(counts[a.id]||0)+1;emoji.textContent=a.emoji;emoji.classList.remove("rolling");document.getElementById("animalName").textContent=a.name;let r=document.getElementById("animalRarity");r.textContent=a.rarity;r.className="rarity "+a.cls;document.getElementById("resultTitle").textContent="🎉 Animal descoperit!";document.getElementById("animalDetail").textContent=(counts[a.id]===1?"✨ NOU ÎN COLECȚIE":"Duplicate: "+counts[a.id]+"x")+" · "+cat.toUpperCase()+" · Șansă: "+a.chance+"%";busy=false;document.querySelectorAll(".pool button").forEach(b=>b.disabled=false);renderIndex();}},75)}
+function showIndex(cat){current=cat;document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));document.getElementById("tab-"+cat).classList.add("active");renderIndex()}
+function renderIndex(){let list=current==="all"?all:all.filter(a=>a.cat===current);document.getElementById("index").innerHTML=list.map(a=>{let got=counts[a.id]>0;return `<div class="entry ${got?"":"unknown"}"><span class="em">${got?a.emoji:"❔"}</span><div><b class="${a.cls}">${got?a.name:"???"}</b><small>${a.rarity} · ${a.chance?a.chance+"%":"Secret"}</small></div></div>`}).join("");document.getElementById("progress").textContent=all.filter(a=>counts[a.id]>0).length+" / "+all.length+" descoperite"}
+function resetCollection(){if(!confirm("Ștergi toată colecția?"))return;counts={};renderIndex();document.getElementById("animalEmoji").textContent="❔";document.getElementById("animalName").textContent="Niciun animal încă";document.getElementById("animalRarity").textContent="ALEGE UN SPIN";document.getElementById("animalRarity").className="rarity common";document.getElementById("animalDetail").textContent="Rezultatul va apărea aici."}
+renderIndex();setTimeout(()=>document.getElementById("loading").classList.add("hide"),1900);
+</script>
+</body></html>
